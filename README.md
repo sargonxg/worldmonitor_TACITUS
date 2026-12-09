@@ -1,3 +1,15 @@
+# TACITUS | Observatory
+
+**Independent strategic intelligence research workspace, built upon World Monitor.**
+
+[Research preview and local setup](docs/tacitus/RELEASE_PLAN.md) · [Upstream and licensing](UPSTREAM.md) · [TACITUS changes](TACITUS_CHANGES.md) · [TACITUS](https://tacitus.me)
+
+The Observatory research preview provides five manual-input tools: DIALECTICA (actor positions), DOXA (claims and frames), WINDTUNNEL (conditional exposure), ATLAS (dependency concentration), and PRAXIS (evidence-linked briefs). They are not yet connected to live monitoring or AI. The inherited dashboard and all original code remain in place. No independent production service has been verified.
+
+Original project: [World Monitor](https://github.com/koala73/worldmonitor), Elie Habib and contributors. This independent adaptation is not the official World Monitor service and is not affiliated with or endorsed by it. The following inherited documentation describes **upstream** features, hosted services, releases, badges and installation commands; those URLs refer to the original project, not TACITUS. Do not use upstream production credentials or deploy/publish jobs for this adaptation.
+
+---
+
 # World Monitor
 
 [简体中文](README.zh-CN.md) | [日本語](README.ja-JP.md) | [Русский](README.ru.md)
