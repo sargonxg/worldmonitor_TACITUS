@@ -32,3 +32,9 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Separate the TACITUS action from translation controls and guard missing import.meta.env in non-Vite contexts.
 - Add evidence coverage, actor/frame matrix, scenario sensitivity and supplier loss diagnostics with test coverage.
 - Prevent async case-file reads from overwriting a concurrently edited case and enforce UTF-8 size on structured updates.
+
+## 2026-12-09 — Independent brand and local MCP
+
+- Original Observatory SVG identity, social artwork, standalone product and privacy pages, workspace navigation and manifest.
+- Independent `tacitus-observatory` stdio MCP protocol and five bounded read-only tools with tests.
+- Establish 100-point release checklist and proposed observatory.tacitus.me route contract. Preserve upstream author credit and license. Hosted MCP and inherited service migrations remain pending.
