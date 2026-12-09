@@ -44,7 +44,7 @@ export function exportGraph(c) {
 export function makeCapsule(c){
   validate(c);
   const payload=JSON.parse(JSON.stringify({schema:'tacitus.context-capsule',version:1,case:c}));
-  if(new TextEncoder().encode(JSON.stringify(payload)).length>1_000_000)throw Error('Capsule exceeds 1 MB');
+  if(new TextEncoder().encode(JSON.stringify(payload,null,2)).length>1_000_000)throw Error('Capsule exceeds 1 MB');
   return payload;
 }
 export function openCapsule(payload){
