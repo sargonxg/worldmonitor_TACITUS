@@ -1,0 +1,27 @@
+# TACITUS Observatory — engineering release plan
+
+## Research build 0.1 (2026-12-09)
+
+Open `public/tacitus/index.html` through a local static HTTP server (e.g. `python3 -m http.server 8080 --directory public`, then `http://localhost:8080/tacitus/index.html`). Vite copies public assets; verify deployment routing independently before release. The legacy monitor is untouched. The link to ../dashboard is intended for an integrated deployment, not the standalone static server.
+
+Run `node --test tests/tacitus-observatory.test.mjs`. The five analytical views share a manually edited case. Load the fictional example to explore. No API credentials, backend, AI, persistent storage, or live feeds are used. Inputs remain in page memory unless explicitly downloaded. Do not enter confidential data on an untrusted hosted origin.
+
+## Engineering board / release gates
+
+- Platform owner: record baseline, audit inherited CI, disable or retarget production workflows, inventory external hosts, credentials, billing, telemetry, package namespaces, desktop identifiers and data terms. Do not run upstream deployment jobs. Protect main. Verify upstream legal notices.
+- Frontend owner: separate Observatory route, original branding, accessibility, mobile, keyboard navigation; native dashboard integration only after regression baseline. Browser-test the page and preserve all six variants.
+- Knowledge owner: versioned case schema, provenance, claims vs observations vs assessments, stable IDs, graph adapters; verify data rights and source freshness. Origin labels are analyst-entered; no automatic verification.
+- Analytical science owner: Dialectica actor/interest/constraint model and hypotheses; Doxa multilingual claims and syndication; Windtunnel scenario assumptions and later calibration; Atlas supply concentration and dependency network; Praxis evidence-linked briefing and editor review. Current tools are deterministic manual-input vertical slices, not full engines.
+- Security owner: model isolation, tenant boundaries, least privilege, safe rendering, CSP, secret scanning, telemetry opt-in and export safety. No external model calls in preview.
+- QA owner: execute existing lint, typecheck:all, build:full, variant builds, test and Playwright suites; desktop/CLI/SDK contracts, Docker self-host, API/MCP, load budgets, dependency license review. Record exact SHA and actual outcomes. No production release on unverified baseline.
+
+## Next milestones
+
+1. Verify self-hosted upstream baseline and isolate all deployment settings. Publish an exact source offer and independently configured staging environment.
+2. Add native dashboard integration, evidence adapters, graph storage and migration contracts, independent source attribution and case history.
+3. Deliver a live evidence-to-Dialectica-to-Praxis workflow with human review, benchmark against diplomatic corpus, then extend Doxa, Atlas and Windtunnel.
+4. Add authenticated collaboration, export formats, MCP contracts, calibrated forecasts and security review. Ship only with reproducible tests and rollback.
+
+## Known limitations
+
+No automatic extraction, entity resolution, live ingestion, verified corroboration, graph database, forecast probabilities, diplomatic corpus integration or cloud deployment. HHI assumes a complete supplier share vector. Residual exposure is elementary conditional arithmetic, not a forecast. All example data are fictional. Original monitor functionality has not been executed in this iteration.
