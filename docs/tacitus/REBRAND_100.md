@@ -2,28 +2,28 @@
 
 Target: https://observatory.tacitus.me (proposed; DNS, hosting and TLS not yet verified). Original project: World Monitor by Elie Habib and contributors, AGPL-3.0-only. Preserve upstream attribution and all original capabilities. Do not repoint infrastructure before independent services exist.
 
-Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. The initial checklist is deliberately conservative.
+Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 34/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
 
 ## Identity and brand
 
 - [x] 001 — Define product name and hostname
-- [ ] 002 — Create original SVG mark
-- [ ] 003 — Create monochrome mark
-- [ ] 004 — Create original wordmark
-- [ ] 005 — Create social preview graphic
-- [ ] 006 — Create favicon
-- [ ] 007 — Create accessible palette and typography
-- [ ] 008 — Replace Observatory preview header and footer
+- [x] 002 — Create original SVG mark
+- [x] 003 — Create monochrome mark
+- [x] 004 — Create original wordmark
+- [x] 005 — Create social preview graphic
+- [x] 006 — Create favicon
+- [x] 007 — Create accessible palette and typography
+- [x] 008 — Replace Observatory preview header and footer
 - [x] 009 — Add upstream credit and license link
-- [ ] 010 — Create brand guide
+- [x] 010 — Create brand guide
 
 ## Web surfaces
 
-- [ ] 011 — Create TACITUS landing page
-- [ ] 012 — Add local product navigation
-- [ ] 013 — Create public About page
-- [ ] 014 — Add independent support route
-- [ ] 015 — Add privacy disclosure for preview
+- [x] 011 — Create TACITUS landing page
+- [x] 012 — Add local product navigation
+- [x] 013 — Create public About page
+- [x] 014 — Add independent support route
+- [x] 015 — Add privacy disclosure for preview
 - [ ] 016 — Add terms and data-use release gate
 - [ ] 017 — Add independent canonical URLs
 - [ ] 018 — Audit all six variant names
@@ -45,7 +45,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 ## Links and deployment
 
-- [ ] 031 — Document hostname and route topology
+- [x] 031 — Document hostname and route topology
 - [ ] 032 — Inventory external service origins
 - [ ] 033 — Classify attribution vs owned product links
 - [ ] 034 — Audit Vercel redirects and rewrites
@@ -59,14 +59,14 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 ## MCP and developer platform
 
 - [x] 041 — Define independent MCP namespace
-- [ ] 042 — Implement local MCP stdio server
-- [ ] 043 — Expose evidence validation tool
-- [ ] 044 — Expose deterministic case analysis tool
-- [ ] 045 — Expose narrative matrix tool
-- [ ] 046 — Expose scenario sensitivity tool
-- [ ] 047 — Expose dependency stress tool
-- [ ] 048 — Document local MCP client setup
-- [ ] 049 — Add MCP protocol tests
+- [x] 042 — Implement local MCP stdio server
+- [x] 043 — Expose evidence validation tool
+- [x] 044 — Expose deterministic case analysis tool
+- [x] 045 — Expose narrative matrix tool
+- [x] 046 — Expose scenario sensitivity tool
+- [x] 047 — Expose dependency stress tool
+- [x] 048 — Document local MCP client setup
+- [x] 049 — Add MCP protocol tests
 - [ ] 050 — Migrate hosted MCP registry/auth/discovery and UI resources
 
 ## Analytical engineering
