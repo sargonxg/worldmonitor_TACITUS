@@ -2,14 +2,15 @@
 import { analyze, SAMPLE } from './core.mjs';
 import { emptyCase, nextId, importNews } from './interchange.mjs';
 import { evidenceTimeline, actorEvidenceLinks } from './views.mjs';
+import { sensitivity, supplierExposure, frameMatrix, evidenceCoverage } from './diagnostics.mjs';
 const $=id=>document.getElementById(id);
 const editor=$('case'),status=$('status'),result=$('result'),evidence=$('evidence');
 let current=null,report=null,active='actors';
 const el=(tag,text,parent)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
 const titles={actors:['DIALECTICA / Actor positions','Declared and inferred interests are analyst-entered, not automatically discovered.'],frames:['DOXA / Competing frames','Distinct origin labels are not independently verified corroboration.'],scenarios:['WINDTUNNEL / Conditional exposure','Residual exposure = disruption × (1 − adaptation/100). Duration is context, not a forecast input.'],dependencies:['ATLAS / Dependency concentration','HHI is the sum of squared percentage shares (0–10,000), not a political risk score.'],brief:['PRAXIS / Evidence-linked brief','A deterministic draft for editorial review; not an intelligence judgment.']};
-function render(){result.replaceChildren();evidence.replaceChildren();$('case-counts').replaceChildren();if(current){for(const k of ['evidence','actors','claims','dependencies','scenarios'])el('span',current[k].length+' '+k,$('case-counts'));}el('h2',titles[active][0],result);el('p',titles[active][1],result);if(report&&active==='actors'){const links=actorEvidenceLinks(current);if(links.length){const group=el('section','',result);group.className='relationship-list';el('h3','Shared-evidence connections (not political relationships)',group);for(const link of links.slice(0,50))el('p',link.leftName+' ↔ '+link.rightName+' · '+link.evidence.join(', '),group);if(links.length>50)el('p','Showing first 50 of '+links.length+' connections.',group);}}if(!report){el('p','Analyze a valid case to begin.',result);return;}if(active==='brief'){el('pre',report.brief,result);const b=el('button','Download Markdown',result);b.addEventListener('click',()=>download('tacitus-brief.md',report.brief,'text/markdown'));}else{const data=report[active];if(!data.length)el('p','No records supplied for this tool.',result);for(const item of data){const a=el('article','',result);el('h3',item.name||item.frame||item.consumer+' / '+item.resource,a);if(active==='actors'){el('p',item.id+' · '+item.status+' · Interest: '+item.interest,a);el('p','Constraint: '+item.constraint+' | origins: '+item.distinctOrigins,a);}if(active==='frames'){el('p','Distinct origin labels: '+item.distinctOrigins,a);for(const c of item.claims)el('p',c.kind+' / '+c.actor+': '+c.text+' ['+c.evidence.join(', ')+']',a);}if(active==='dependencies')el('p','HHI '+item.hhi+' / 10000 · largest: '+item.largest.name+' ('+item.largest.share+'%)',a);if(active==='scenarios'){el('p',item.residualExposurePct+'% residual exposure · '+item.durationMonths+' months',a);el('p','Assumption: '+item.assumption+' | watch: '+item.indicator,a);}if(item.evidence)el('p','Evidence: '+item.evidence.join(', '),a);}}for(const e of evidenceTimeline(current,$('evidence-filter').value,$('evidence-order').value)){const a=el('article','',evidence);el('h3',e.id+' · '+e.source,a);el('p',e.publisher+' · '+e.date+' · origin: '+e.origin,a);el('p',e.excerpt,a);if(e.url){const link=el('a','Open source',a);link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';}}}
+function render(){result.replaceChildren();evidence.replaceChildren();$('case-counts').replaceChildren();if(current){for(const k of ['evidence','actors','claims','dependencies','scenarios'])el('span',current[k].length+' '+k,$('case-counts'));}el('h2',titles[active][0],result);el('p',titles[active][1],result);if(report)renderDiagnostics();if(report&&active==='actors'){const links=actorEvidenceLinks(current);if(links.length){const group=el('section','',result);group.className='relationship-list';el('h3','Shared-evidence connections (not political relationships)',group);for(const link of links.slice(0,50))el('p',link.leftName+' ↔ '+link.rightName+' · '+link.evidence.join(', '),group);if(links.length>50)el('p','Showing first 50 of '+links.length+' connections.',group);}}if(!report){el('p','Analyze a valid case to begin.',result);return;}if(active==='brief'){el('pre',report.brief,result);const b=el('button','Download Markdown',result);b.addEventListener('click',()=>download('tacitus-brief.md',report.brief,'text/markdown'));}else{const data=report[active];if(!data.length)el('p','No records supplied for this tool.',result);for(const item of data){const a=el('article','',result);el('h3',item.name||item.frame||item.consumer+' / '+item.resource,a);if(active==='actors'){el('p',item.id+' · '+item.status+' · Interest: '+item.interest,a);el('p','Constraint: '+item.constraint+' | origins: '+item.distinctOrigins,a);}if(active==='frames'){el('p','Distinct origin labels: '+item.distinctOrigins,a);for(const c of item.claims)el('p',c.kind+' / '+c.actor+': '+c.text+' ['+c.evidence.join(', ')+']',a);}if(active==='dependencies')el('p','HHI '+item.hhi+' / 10000 · largest: '+item.largest.name+' ('+item.largest.share+'%)',a);if(active==='scenarios'){el('p',item.residualExposurePct+'% residual exposure · '+item.durationMonths+' months',a);el('p','Assumption: '+item.assumption+' | watch: '+item.indicator,a);}if(item.evidence)el('p','Evidence: '+item.evidence.join(', '),a);}}for(const e of evidenceTimeline(current,$('evidence-filter').value,$('evidence-order').value)){const a=el('article','',evidence);el('h3',e.id+' · '+e.source,a);el('p',e.publisher+' · '+e.date+' · origin: '+e.origin,a);el('p',e.excerpt,a);if(e.url){const link=el('a','Open source',a);link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';}}}
 function run(){try{if(editor.value.length>1000000)throw Error('Case exceeds 1 MB');const next=JSON.parse(editor.value);const computed=analyze(next);current=next;report=computed;$('case-title').value=next.title;status.textContent='Validated: '+report.evidenceCount+' evidence records.';}catch(e){current=null;report=null;status.textContent='Case rejected: '+e.message;}render();}
-function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);try{a.click();}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}}
 $('sample').addEventListener('click',()=>{editor.value=JSON.stringify(SAMPLE,null,2);run();});$('blank').addEventListener('click',()=>{editor.value=JSON.stringify({version:1,title:'New case',evidence:[],actors:[],claims:[],dependencies:[],scenarios:[]},null,2);run();});$('run').addEventListener('click',run);editor.addEventListener('input',()=>{current=null;report=null;status.textContent='Edited; analyze again.';render();});$('export').addEventListener('click',()=>{run();if(current)download('tacitus-case.json',JSON.stringify(current,null,2),'application/json');});for(const b of $('tabs').querySelectorAll('button'))b.addEventListener('click',()=>{active=b.dataset.tool;for(const x of $('tabs').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));render();});render();
 
 const schema={
@@ -43,7 +44,7 @@ function parsedCase(){
  const c=JSON.parse(editor.value);analyze(c);return c;
 }
 function setCase(c){
- const raw=JSON.stringify(c,null,2);if(raw.length>1000000)throw Error('Case exceeds 1 MB');
+ const raw=JSON.stringify(c,null,2);if(new TextEncoder().encode(raw).length>1000000)throw Error('Case exceeds 1 MB');
  analyze(c);editor.value=raw;run();fields();
 }
 function fail(e){status.textContent='Change rejected: '+e.message;}
@@ -65,7 +66,7 @@ $('record-form').addEventListener('submit',event=>{
 });
 $('case-file').addEventListener('change',async event=>{
  const file=event.target.files?.[0];if(!file)return;
- try{if(file.size>1000000)throw Error('Case exceeds 1 MB');const raw=await file.text();setCase(JSON.parse(raw));status.textContent='Case imported and validated.';}catch(e){fail(e);}finally{event.target.value='';}
+ const before=editor.value;try{if(file.size>1000000)throw Error('Case exceeds 1 MB');const raw=await file.text();if(editor.value!==before)throw Error('Case changed while reading file; retry import');setCase(JSON.parse(raw));status.textContent='Case imported and validated.';}catch(e){fail(e);}finally{event.target.value='';}
 });
 $('import-news').addEventListener('click',()=>{
  try{const raw=$('news-json').value;if(raw.length>1000000)throw Error('Import exceeds 1 MB');const r=importNews(parsedCase(),JSON.parse(raw));setCase(r.case);status.textContent='Imported '+r.added+' headlines; '+r.duplicates+' duplicates; '+r.rejected.length+' rejected.'+(r.rejected.length?' First rejection: record '+(r.rejected[0].index+1)+' — '+r.rejected[0].reason:'');}catch(e){fail(e);}
@@ -85,4 +86,31 @@ $('news-file').addEventListener('change',async event=>{
 });
 $('evidence-filter').addEventListener('input',render);
 $('evidence-order').addEventListener('change',render);
+function renderDiagnostics(){
+ const panel=el('section','',result);panel.className='relationship-list diagnostics';
+ const coverage=evidenceCoverage(current);
+ el('h3','Evidence coverage',panel);
+ el('p',coverage.used+' of '+coverage.total+' evidence records linked to analytical records; '+coverage.unknownOrigins+' unknown-origin records.',panel);
+ if(coverage.unlinked.length)el('p','Unlinked: '+coverage.unlinked.slice(0,25).join(', ')+(coverage.unlinked.length>25?' …':''),panel);
+ if(active==='frames'){
+  const m=frameMatrix(current);
+  if(m.rows.length&&m.actors.length){
+   el('h3','Actor × frame (claim counts, not prevalence)',panel);
+   const wrap=el('div','',panel);wrap.className='table-scroll';
+   const table=el('table','',wrap),head=el('tr','',el('thead','',table));el('th','Frame',head);
+   for(const a of m.actors.slice(0,12)){const h=el('th',a.name+' ('+a.id+')',head);h.scope='col';}
+   const body=el('tbody','',table);
+   for(const row of m.rows.slice(0,30)){const tr=el('tr','',body);el('th',row.frame,tr).scope='row';for(const n of row.counts.slice(0,12))el('td',String(n),tr);}
+   if(m.actors.length>12||m.rows.length>30)el('p','Matrix limited to first 12 actors and 30 frames; full case remains available in export.',panel);
+  }
+ }
+ if(active==='scenarios')for(const s of current.scenarios.slice(0,30)){
+  el('h3',s.name+' — sensitivity to adaptation',panel);
+  for(const row of sensitivity(s)){const label=el('p',row.adaptation+'% offset → '+row.residual+'% residual exposure',panel);const meter=el('meter','',label);meter.min=0;meter.max=100;meter.value=row.residual;meter.setAttribute('aria-label',row.residual+' percent residual exposure');}
+ }
+ if(active==='dependencies')for(const d of current.dependencies.slice(0,30)){
+  el('h3',d.consumer+' / '+d.resource+' — isolated supplier loss',panel);
+  for(const row of supplierExposure(d).slice(0,30)){const label=el('p',row.name+' · '+row.share+'% share; '+row.remaining+'% baseline supply remains before substitution',panel);const meter=el('meter','',label);meter.min=0;meter.max=100;meter.value=row.share;meter.setAttribute('aria-label',row.share+' percent supplier share');}
+ }
+}
 fields();setCase(emptyCase());
