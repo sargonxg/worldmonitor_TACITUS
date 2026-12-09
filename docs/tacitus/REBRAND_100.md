@@ -2,7 +2,7 @@
 
 Target: https://observatory.tacitus.me (proposed; DNS, hosting and TLS not yet verified). Original project: World Monitor by Elie Habib and contributors, AGPL-3.0-only. Preserve upstream attribution and all original capabilities. Do not repoint infrastructure before independent services exist.
 
-Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 37/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
+Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 44/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
 
 ## Identity and brand
 
@@ -22,7 +22,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [x] 011 — Create TACITUS landing page
 - [x] 012 — Add local product navigation
 - [x] 013 — Create public About page
-- [ ] 014 — Add independent support route
+- [x] 014 — Add independent support route
 - [x] 015 — Add privacy disclosure for preview
 - [ ] 016 — Add terms and data-use release gate
 - [ ] 017 — Add independent canonical URLs
@@ -32,8 +32,8 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 ## Visual system
 
-- [ ] 021 — Redesign Observatory workspace
-- [ ] 022 — Refine desktop and mobile grid
+- [x] 021 — Redesign Observatory workspace
+- [x] 022 — Refine desktop and mobile grid
 - [ ] 023 — Add keyboard focus and contrast checks
 - [ ] 024 — Replace news dashboard brand controls
 - [ ] 025 — Replace map loading and empty states
@@ -73,14 +73,14 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 - [x] 051 — Implement explicit actor relationships
 - [x] 052 — Distinguish relation evidence and inference
-- [ ] 053 — Build interactive actor graph
+- [x] 053 — Build interactive actor graph
 - [x] 054 — Add counterevidence and competing hypotheses
 - [x] 055 — Add chronology and timeline filters
 - [x] 056 — Improve narrative matrix
 - [x] 057 — Add scenario comparison and sensitivity
 - [x] 058 — Add supplier dependency stress
-- [ ] 059 — Add editable reviewed briefing workflow
-- [ ] 060 — Add portable context capsules
+- [x] 059 — Add editable reviewed briefing workflow
+- [x] 060 — Add portable context capsules
 
 ## Data and knowledge
 
@@ -93,7 +93,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [ ] 067 — Implement temporal case history
 - [ ] 068 — Implement Neo4j adapter
 - [ ] 069 — Benchmark against diplomatic corpus
-- [ ] 070 — Implement provenance-preserving graph export
+- [x] 070 — Implement provenance-preserving graph export
 
 ## Compatibility and publication
 
@@ -133,3 +133,6 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [ ] 098 — Run independent staging smoke
 - [ ] 099 — Verify public links and source offer
 - [ ] 100 — Publish verified release and completion report
+
+
+0.6 update: standalone support route, workspace/grid refinement, actor-filtered explicit relationship SVG, editable personally reviewed draft, validated capsule round trip and typed evidence graph export. Browser and full-stack verification pending; contrast, data-use/legal and hosted release gates remain open.
