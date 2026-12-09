@@ -4,6 +4,7 @@ import { emptyCase, nextId, importNews } from './interchange.mjs';
 import { evidenceTimeline, actorEvidenceLinks } from './views.mjs';
 import { sensitivity, supplierExposure, frameMatrix, evidenceCoverage } from './diagnostics.mjs';
 import { exportGraph, makeCapsule, openCapsule, actorNetwork } from './graph.mjs';
+import { exportConflictGrammar } from './grammar.mjs';
 const $=id=>document.getElementById(id);
 const editor=$('case'),status=$('status'),result=$('result'),evidence=$('evidence');
 let current=null,report=null,active='actors',selectedActor='',draftText='',draftReviewed=false;
@@ -171,3 +172,5 @@ function renderDiagnostics(){
 $('export-capsule').addEventListener('click',()=>{try{download('tacitus-capsule.json',JSON.stringify(makeCapsule(parsedCase()),null,2),'application/json');}catch(e){fail(e);}});
 $('export-graph').addEventListener('click',()=>{try{const raw=JSON.stringify(exportGraph(parsedCase()),null,2);if(new TextEncoder().encode(raw).length>5000000)throw Error('Graph exceeds 5 MB');download('tacitus-evidence-graph.json',raw,'application/json');}catch(e){fail(e);}});
 fields();setCase(emptyCase());
+
+$('export-grammar').addEventListener('click',()=>{try{const raw=JSON.stringify(exportConflictGrammar(parsedCase()),null,2);if(new TextEncoder().encode(raw).length>5000000)throw Error('Grammar exceeds 5 MB');download('tacitus-conflict-grammar.json',raw,'application/json');}catch(e){fail(e);}});
