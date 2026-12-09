@@ -25,3 +25,10 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Add opt-in, web-only news-panel export of actual loaded headlines or clusters; local JSON download, no new remote API.
 - Add headline file import, searchable chronological evidence and bounded shared-evidence connections.
 - Preserve default and desktop behavior; native integration and browser validation remain release gates.
+
+## 2026-12-09 — Analytical diagnostics and integration reliability
+
+- Review and register the public boolean handoff flag in the browser-secret allowlist; keep default/desktop behavior off.
+- Separate the TACITUS action from translation controls and guard missing import.meta.env in non-Vite contexts.
+- Add evidence coverage, actor/frame matrix, scenario sensitivity and supplier loss diagnostics with test coverage.
+- Prevent async case-file reads from overwriting a concurrently edited case and enforce UTF-8 size on structured updates.
