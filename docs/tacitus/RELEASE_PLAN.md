@@ -1,6 +1,6 @@
 # TACITUS Observatory — engineering release plan
 
-## Research build 0.4 (2026-12-09)
+## Research build 0.5 (2026-12-09)
 
 Open `public/tacitus/index.html` through a local static HTTP server (e.g. `python3 -m http.server 8080 --directory public`, then `http://localhost:8080/tacitus/index.html`). Vite copies public assets; verify deployment routing independently before release. The legacy monitor has only an opt-in news-panel export integration. The link to ../dashboard is intended for an integrated deployment, not the standalone static server.
 
@@ -29,3 +29,5 @@ No automatic extraction, entity resolution, direct live ingestion, verified corr
 See [deployment isolation review](DEPLOYMENT_ISOLATION.md) before activating inherited CI or deploying. The preview uses a restrictive content security policy; verify compatibility with hosting headers during browser testing.
 
 Research build 0.4 adds evidence-coverage diagnostics, an actor-by-frame count matrix, conditional adaptation sensitivity and isolated supplier loss calculations. These are transparent deterministic calculations; they are not calibrated forecasts or measures of narrative prevalence. The public opt-in flag is recorded in the inherited browser-secret allowlist and .env.example. Browser and full-stack checks remain required.
+
+Research build 0.5 introduces original brand assets, a standalone landing and about page, an opt-in monitoring dashboard identity, and a separate local stdio MCP research server. See [BRAND.md](BRAND.md) and [REBRAND_100.md](REBRAND_100.md). Run `node --test tests/tacitus-*.test.mjs` from the repository root. Hosted MCP, dashboard variants, all legacy links, and independent deployment require further migration and validation. The proposed hostname is not a verified live service.
