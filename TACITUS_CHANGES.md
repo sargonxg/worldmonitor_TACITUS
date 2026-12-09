@@ -14,3 +14,8 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Add form-based evidence, actor, claim, dependency and scenario entry; editable case titles, file import and record counts.
 - Add a bounded manual serialized NewsItem interchange adapter, duplicate URL detection, synthesized-date rejection and headline-only labels.
 - Keep live monitor integration and deployment disabled pending regression and infrastructure audit. Preserve all inherited code.
+
+## 2026-12-09 — Preview security and release isolation
+
+- Add a restrictive preview CSP, reject credential-bearing evidence links, and expose actor IDs and selection.
+- Document inherited production deployment coupling and mandatory isolation gates in docs/tacitus/DEPLOYMENT_ISOLATION.md.

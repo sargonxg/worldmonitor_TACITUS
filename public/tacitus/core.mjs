@@ -8,7 +8,7 @@ function validate(c){
  const str=(v)=>typeof v==="string"&&v.trim().length>0;
  const refs=(v)=>Array.isArray(v)&&v.length>0&&v.every(x=>ev.has(x));
  const pct=(v)=>Number.isFinite(v)&&v>=0&&v<=100;
- for(const x of c.evidence){if(!str(x.source)||!str(x.publisher)||!str(x.origin)||!str(x.excerpt)||!str(x.date)||!Number.isFinite(Date.parse(x.date)))throw Error("Incomplete evidence "+x.id);if(x.url){let u;try{u=new URL(x.url);}catch{throw Error("Invalid source URL");}if(!["https:","http:"].includes(u.protocol))throw Error("Unsafe source URL");}}
+ for(const x of c.evidence){if(!str(x.source)||!str(x.publisher)||!str(x.origin)||!str(x.excerpt)||!str(x.date)||!Number.isFinite(Date.parse(x.date)))throw Error("Incomplete evidence "+x.id);if(x.url!==undefined&&x.url!==""){if(typeof x.url!=="string")throw Error("Invalid source URL");let u;try{u=new URL(x.url);}catch{throw Error("Invalid source URL");}if(!["https:","http:"].includes(u.protocol)||u.username||u.password)throw Error("Unsafe source URL");}}
  for(const x of c.actors)if(!str(x.name)||!str(x.interest)||!str(x.constraint)||!refs(x.evidence)||!["declared","inferred"].includes(x.status))throw Error("Invalid actor "+x.id);
  for(const x of c.claims)if(!ac.has(x.actor)||!str(x.text)||!str(x.frame)||!refs(x.evidence)||!["observation","allegation","assessment"].includes(x.kind))throw Error("Invalid claim "+x.id);
  for(const x of c.dependencies)if(!str(x.consumer)||!str(x.resource)||!Array.isArray(x.suppliers)||!x.suppliers.length||x.suppliers.some(y=>!str(y.name)||!pct(y.share))||new Set(x.suppliers.map(y=>y.name)).size!==x.suppliers.length||Math.abs(x.suppliers.reduce((a,y)=>a+y.share,0)-100)>0.01||!refs(x.evidence))throw Error("Invalid supplier shares/evidence "+x.id);
@@ -18,7 +18,7 @@ function validate(c){
 function analyze(c){
  validate(c);const byId=new Map(c.evidence.map(e=>[e.id,e]));
  const origins=(refs)=>new Set(refs.map(id=>byId.get(id).origin.trim().toLowerCase())).size;
- const actors=c.actors.map(a=>({name:a.name,status:a.status,interest:a.interest,constraint:a.constraint,evidence:a.evidence,distinctOrigins:origins(a.evidence)}));
+ const actors=c.actors.map(a=>({id:a.id,name:a.name,status:a.status,interest:a.interest,constraint:a.constraint,evidence:a.evidence,distinctOrigins:origins(a.evidence)}));
  const frames=[...new Set(c.claims.map(x=>x.frame))].sort().map(frame=>{const claims=c.claims.filter(x=>x.frame===frame);return {frame,claims:claims.map(x=>({actor:c.actors.find(a=>a.id===x.actor).name,text:x.text,kind:x.kind,evidence:x.evidence})),distinctOrigins:origins(claims.flatMap(x=>x.evidence))};});
  const dependencies=c.dependencies.map(d=>({consumer:d.consumer,resource:d.resource,hhi:Math.round(d.suppliers.reduce((s,x)=>s+x.share*x.share,0)),largest:[...d.suppliers].sort((a,b)=>b.share-a.share)[0],evidence:d.evidence}));
  const scenarios=c.scenarios.map(s=>({name:s.name,assumption:s.assumption,indicator:s.indicator,residualExposurePct:Number((s.disruption*(1-s.adaptation/100)).toFixed(2)),durationMonths:s.months,evidence:s.evidence}));

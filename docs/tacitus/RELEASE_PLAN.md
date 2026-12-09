@@ -25,3 +25,5 @@ Run `node --test tests/tacitus-observatory.test.mjs tests/tacitus-interchange.te
 ## Known limitations
 
 No automatic extraction, entity resolution, direct live ingestion, verified corroboration, graph database, forecast probabilities, diplomatic corpus integration or cloud deployment. HHI assumes a complete supplier share vector. Residual exposure is elementary conditional arithmetic, not a forecast. All example data are fictional. Original monitor functionality has not been executed in this iteration.
+
+See [deployment isolation review](DEPLOYMENT_ISOLATION.md) before activating inherited CI or deploying. The preview uses a restrictive content security policy; verify compatibility with hosting headers during browser testing.
