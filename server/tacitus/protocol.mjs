@@ -2,14 +2,16 @@
 // Local-only, deterministic MCP server; does not proxy upstream hosted tools.
 import { validate, analyze } from '../../public/tacitus/core.mjs';
 import { frameMatrix, sensitivity, supplierExposure } from '../../public/tacitus/diagnostics.mjs';
-const VERSION='0.5.0';
+import { exportConflictGrammar } from '../../public/tacitus/grammar.mjs';
+const VERSION='0.7.0';
 const protocols=['2025-03-26','2025-06-18','2025-11-25'];
 const tools=[
  ['validate_case','Validate the supplied Observatory v1 case; does not verify source truth.'],
  ['analyze_case','Produce evidence-linked actor, frame, dependency, scenario and draft briefing results.'],
  ['compare_frames','Count recorded claims by actor and narrative frame; not prevalence.'],
  ['scenario_sensitivity','Calculate conditional exposure for each scenario across adaptation levels; not a forecast.'],
- ['dependency_stress','Calculate isolated supplier loss before substitution.']
+ ['dependency_stress','Calculate isolated supplier loss before substitution.'],
+ ['export_conflict_grammar','Export grounding, context and reasoning graph; explicitly identify unmodelled primitives.']
 ].map(([name,description])=>({name:'tacitus_'+name,description,inputSchema:{type:'object',properties:{case:{type:'object',description:'Observatory version 1 case JSON'}},required:['case'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,idempotentHint:true,openWorldHint:false}}));
 const error=(id,code,message)=>({jsonrpc:'2.0',id,error:{code,message}});
 const ok=(id,result)=>({jsonrpc:'2.0',id,result});
@@ -44,6 +46,7 @@ export function createSession(){
     case 'tacitus_analyze_case':value=analyze(c);break;
     case 'tacitus_compare_frames':value=frameMatrix(c);break;
     case 'tacitus_scenario_sensitivity':value={notice:'Conditional calculations, not forecasts',scenarios:c.scenarios.map(s=>({id:s.id,name:s.name,assumption:s.assumption,evidence:s.evidence,rows:sensitivity(s)}))};break;
+    case 'tacitus_export_conflict_grammar':value=exportConflictGrammar(c);break;
     case 'tacitus_dependency_stress':value={notice:'Isolated supplier loss before substitution',dependencies:c.dependencies.map(d=>({id:d.id,consumer:d.consumer,resource:d.resource,evidence:d.evidence,rows:supplierExposure(d)}))};break;
    }
    const content=JSON.stringify(value);
