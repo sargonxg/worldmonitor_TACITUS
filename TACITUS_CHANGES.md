@@ -38,3 +38,6 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Original Observatory SVG identity, social artwork, standalone product and privacy pages, workspace navigation and manifest.
 - Independent `tacitus-observatory` stdio MCP protocol and five bounded read-only tools with tests.
 - Establish 100-point release checklist and proposed observatory.tacitus.me route contract. Preserve upstream author credit and license. Hosted MCP and inherited service migrations remain pending.
+
+- Add opt-in native dashboard header, repository link, mobile navigation and attribution footer. Preserve existing variant controls and default/desktop behavior.
+- Execute committed protocol handler in a JS isolate with a UTF-8 byte-length shim: 12 protocol assertions passed; stdio syntax parsed; 11 relative page asset references resolved. Actual MCP client/stdio and browser acceptance tests remain unexecuted in this iteration.
