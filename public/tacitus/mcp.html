@@ -1,0 +1,8 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"><title>MCP | TACITUS Observatory</title><link rel="icon" href="./brand/mark.svg"><link rel="stylesheet" href="./landing.css"></head><body><header><a href="./home.html"><img src="./brand/wordmark.svg" alt="TACITUS Observatory"></a><nav><a href="./index.html">Workspace</a><a href="./about.html">About</a></nav></header><main><h1>Bring Observatory into your agent</h1><p>Local MCP research server. No hosted transport, account, billing, live data or upstream credentials. Works on a supplied Observatory case using deterministic tools.</p><h2>Local configuration</h2><p>Clone the research branch and use the absolute checkout path in a client supporting stdio MCP.</p><pre>{
+  "mcpServers": {
+    "tacitus-observatory": {
+      "command": "node",
+      "args": ["/absolute/path/worldmonitor_TACITUS/server/tacitus/stdio.mjs"]
+    }
+  }
+}</pre><h2>Tools</h2><ul><li>tacitus_validate_case</li><li>tacitus_analyze_case</li><li>tacitus_compare_frames</li><li>tacitus_scenario_sensitivity</li><li>tacitus_dependency_stress</li></ul><p>The proposed hosted endpoint is https://observatory.tacitus.me/mcp; it is not available or verified. A remote connector requires a separate deployment, authentication and capability review. Original World Monitor hosted tools remain separate and are not represented as TACITUS.</p><p><a href="https://github.com/sargonxg/worldmonitor_TACITUS/tree/tacitus/observatory-foundation/server/tacitus">MCP source code</a></p></main></body></html>
