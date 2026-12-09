@@ -4,7 +4,8 @@ import { isDesktopRuntime } from '@/services/desktop-runtime';
 
 // Explicit opt-in for the independent web preview; no effect on default/desktop builds.
 export function isTacitusHandoffAvailable(): boolean {
-  return import.meta.env.VITE_ENABLE_TACITUS_HANDOFF === 'true' && !isDesktopRuntime();
+  return typeof import.meta.env !== 'undefined'
+    && import.meta.env.VITE_ENABLE_TACITUS_HANDOFF === 'true' && !isDesktopRuntime();
 }
 
 export function serializeTacitusHeadlines(items: readonly NewsItem[]) {
