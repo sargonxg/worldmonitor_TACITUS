@@ -2,7 +2,7 @@
 
 Target: https://observatory.tacitus.me (proposed; DNS, hosting and TLS not yet verified). Original project: World Monitor by Elie Habib and contributors, AGPL-3.0-only. Preserve upstream attribution and all original capabilities. Do not repoint infrastructure before independent services exist.
 
-Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 34/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
+Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 37/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
 
 ## Identity and brand
 
@@ -22,7 +22,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [x] 011 — Create TACITUS landing page
 - [x] 012 — Add local product navigation
 - [x] 013 — Create public About page
-- [x] 014 — Add independent support route
+- [ ] 014 — Add independent support route
 - [x] 015 — Add privacy disclosure for preview
 - [ ] 016 — Add terms and data-use release gate
 - [ ] 017 — Add independent canonical URLs
@@ -47,7 +47,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 - [x] 031 — Document hostname and route topology
 - [ ] 032 — Inventory external service origins
-- [ ] 033 — Classify attribution vs owned product links
+- [x] 033 — Classify attribution vs owned product links
 - [ ] 034 — Audit Vercel redirects and rewrites
 - [ ] 035 — Isolate Cloudflare zone and workers
 - [ ] 036 — Separate Convex projects
@@ -71,10 +71,10 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 ## Analytical engineering
 
-- [ ] 051 — Implement explicit actor relationships
-- [ ] 052 — Distinguish relation evidence and inference
+- [x] 051 — Implement explicit actor relationships
+- [x] 052 — Distinguish relation evidence and inference
 - [ ] 053 — Build interactive actor graph
-- [ ] 054 — Add counterevidence and competing hypotheses
+- [x] 054 — Add counterevidence and competing hypotheses
 - [x] 055 — Add chronology and timeline filters
 - [x] 056 — Improve narrative matrix
 - [x] 057 — Add scenario comparison and sensitivity
