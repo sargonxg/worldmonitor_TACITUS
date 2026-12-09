@@ -19,7 +19,8 @@ export function frameMatrix(c) {
   return {actors,rows:frames.map(frame=>({frame,counts:actors.map(a=>counts.get(frame)?.get(a.id)||0)}))};
 }
 export function evidenceCoverage(c) {
-  const used=new Set([...c.actors,...c.claims,...c.dependencies,...c.scenarios].flatMap(x=>x.evidence));
+  const used=new Set([...c.actors,...c.claims,...c.dependencies,...c.scenarios,...(c.relationships??[])].flatMap(x=>x.evidence));
+  for(const h of c.hypotheses??[])for(const id of [...h.support,...h.counter,...h.uncertain])used.add(id);
   const unknown=c.evidence.filter(e=>['unknown','unverified-import-origin'].includes(e.origin.trim().toLowerCase())).length;
   return {total:c.evidence.length,used:c.evidence.filter(e=>used.has(e.id)).length,unlinked:c.evidence.filter(e=>!used.has(e.id)).map(e=>e.id),unknownOrigins:unknown};
 }
