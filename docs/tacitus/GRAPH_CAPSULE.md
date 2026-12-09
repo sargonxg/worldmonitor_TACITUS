@@ -9,4 +9,4 @@ Both formats are local interchange JSON, not authenticated or signed data.
 - Capsule and graph exports do not connect to Neo4j or other services. Browser and interoperability tests still required.
 
 ## Future mapping
-A versioned conflict-grammar contract should distinguish Actor, Claim, Interest, Constraint, Leverage, Commitment, Event and Narrative. Current case types cover only part of this model; do not claim complete compatibility. The typed graph is a portable starting point for grounding/context/reasoning adapters.
+See [Conflict Grammar v1](CONFLICT_GRAMMAR.md) for the implemented partial mapping and three-layer export. Leverage, commitment and event remain unmodelled. The typed graph is a portable starting point for grounding/context/reasoning adapters.
