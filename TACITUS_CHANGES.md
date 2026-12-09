@@ -43,3 +43,9 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Execute committed protocol handler in a JS isolate with a UTF-8 byte-length shim: 12 protocol assertions passed; stdio syntax parsed; 11 relative page asset references resolved. Actual MCP client/stdio and browser acceptance tests remain unexecuted in this iteration.
 
 - Add origin-audit scanner and link migration inventory, explicit directed actor relationships, competing hypotheses and counterevidence forms, validation and regression tests.
+
+## 2026-12-09 — Observatory 0.6
+
+- Add explicit actor-network view with focus selector, evidence-linked graph export, versioned context capsules and locally editable PRAXIS drafts.
+- Refine responsive workspace and add support/data-use release guidance.
+- Preserve inherited platform and license; browser and deployment gates remain open.
