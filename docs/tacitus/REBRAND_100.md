@@ -2,7 +2,7 @@
 
 Target: https://observatory.tacitus.me (proposed; DNS, hosting and TLS not yet verified). Original project: World Monitor by Elie Habib and contributors, AGPL-3.0-only. Preserve upstream attribution and all original capabilities. Do not repoint infrastructure before independent services exist.
 
-Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 44/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
+Status: `[x]` = implementation present in branch, not necessarily release-tested; `[ ]` = pending. Status is updated only with commit evidence. Full production release requires separate verification. Implementation count: 49/100, including inherited work from earlier Observatory iterations. This is not a release certification; browser, hosted MCP and full-stack verification remain pending.
 
 ## Identity and brand
 
@@ -24,7 +24,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [x] 013 — Create public About page
 - [x] 014 — Add independent support route
 - [x] 015 — Add privacy disclosure for preview
-- [ ] 016 — Add terms and data-use release gate
+- [x] 016 — Add terms and data-use release gate
 - [ ] 017 — Add independent canonical URLs
 - [ ] 018 — Audit all six variant names
 - [ ] 019 — Replace inherited variant SEO and structured data
@@ -84,9 +84,9 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 ## Data and knowledge
 
-- [ ] 061 — Define versioned conflict grammar mapping
-- [ ] 062 — Design actor resolution contract
-- [ ] 063 — Design evidence provenance contract
+- [x] 061 — Define versioned conflict grammar mapping
+- [x] 062 — Design actor resolution contract
+- [x] 063 — Design evidence provenance contract
 - [ ] 064 — Verify data source license matrix
 - [ ] 065 — Connect UN documentary sources
 - [ ] 066 — Integrate independent feed ingestion
@@ -119,7 +119,7 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 - [ ] 087 — Add rate limits to hosted services
 - [ ] 088 — Run dependency and license scans
 - [ ] 089 — Add accessibility and mobile regression gates
-- [ ] 090 — Add release checklist and rollback procedure
+- [x] 090 — Add release checklist and rollback procedure
 
 ## Verification and delivery
 
@@ -136,3 +136,5 @@ Status: `[x]` = implementation present in branch, not necessarily release-tested
 
 
 0.6 update: standalone support route, workspace/grid refinement, actor-filtered explicit relationship SVG, editable personally reviewed draft, validated capsule round trip and typed evidence graph export. Browser and full-stack verification pending; contrast, data-use/legal and hosted release gates remain open.
+
+0.7 update: partial Conflict Grammar v1 three-layer export and sixth MCP tool, documented identity and provenance contracts, linked preview data-use policy and release/rollback runbook. These items mark documented contracts and implementations, not global resolution, complete primitive coverage, finalized legal terms or a tested production rollback. Nine focused grammar and in-process MCP smoke assertions passed; new Node/browser suites not executed in this turn.
