@@ -710,7 +710,7 @@ export class NewsPanel extends Panel {
         ${item.snippet ? `<div class="item-snippet">${escapeHtml(item.snippet.length > 200 ? item.snippet.slice(0, 200).replace(/\s+\S*$/, '') + '…' : item.snippet)}</div>` : ''}
         <div class="item-time">
           ${formatTime(item.pubDate)}
-          ${isTacitusHandoffAvailable() ? '<button type="button" class="item-translate-btn tacitus-export-btn" title="Export headline for TACITUS Observatory" aria-label="Export headline for TACITUS Observatory">TACITUS ↓</button>' : ''}
+          ${isTacitusHandoffAvailable() ? '<button type="button" class="tacitus-export-btn" title="Export headline for TACITUS Observatory" aria-label="Export headline for TACITUS Observatory">TACITUS ↓</button>' : ''}
           ${this.showTranslate() ? `<button class="item-translate-btn" title="Translate" data-text="${escapeHtml(item.title)}">文</button>` : ''}
         </div>
       </div>
@@ -1011,7 +1011,7 @@ export class NewsPanel extends Panel {
         <div class="cluster-meta">
           <div class="cluster-roster">${rosterView ? renderPublisherRosterHtml(rosterView) : ''}</div>
           <span class="item-time">${formatTime(cluster.lastUpdated)}</span>
-          ${isTacitusHandoffAvailable() ? '<button type="button" class="item-translate-btn tacitus-export-btn" title="Export cluster headlines for TACITUS Observatory" aria-label="Export cluster headlines for TACITUS Observatory">TACITUS ↓</button>' : ''}
+          ${isTacitusHandoffAvailable() ? '<button type="button" class="tacitus-export-btn" title="Export cluster headlines for TACITUS Observatory" aria-label="Export cluster headlines for TACITUS Observatory">TACITUS ↓</button>' : ''}
           ${this.showTranslate() ? `<button class="item-translate-btn" title="Translate" data-text="${escapeHtml(cluster.primaryTitle)}">文</button>` : ''}
         </div>
         ${relatedAssetsHtml}
@@ -1034,7 +1034,7 @@ export class NewsPanel extends Panel {
           n.link === row.dataset.newsId && n.title === row.dataset.newsTitle && n.source === row.dataset.newsSource) : undefined;
         try {
           const count = downloadTacitusHeadlines(cluster?.allItems ?? (item ? [item] : []));
-          tacitusBtn.textContent = count ? `Exported ${count}` : 'No valid dates';
+          tacitusBtn.textContent = count ? `Exported ${count}` : 'No eligible headlines';
         } catch {
           tacitusBtn.textContent = 'Export failed';
         }
