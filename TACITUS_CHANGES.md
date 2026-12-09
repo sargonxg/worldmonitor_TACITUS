@@ -19,3 +19,9 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 
 - Add a restrictive preview CSP, reject credential-bearing evidence links, and expose actor IDs and selection.
 - Document inherited production deployment coupling and mandatory isolation gates in docs/tacitus/DEPLOYMENT_ISOLATION.md.
+
+## 2026-12-09 — Monitor handoff and evidence views
+
+- Add opt-in, web-only news-panel export of actual loaded headlines or clusters; local JSON download, no new remote API.
+- Add headline file import, searchable chronological evidence and bounded shared-evidence connections.
+- Preserve default and desktop behavior; native integration and browser validation remain release gates.

@@ -1,10 +1,10 @@
 # TACITUS Observatory — engineering release plan
 
-## Research build 0.2 (2026-12-09)
+## Research build 0.3 (2026-12-09)
 
 Open `public/tacitus/index.html` through a local static HTTP server (e.g. `python3 -m http.server 8080 --directory public`, then `http://localhost:8080/tacitus/index.html`). Vite copies public assets; verify deployment routing independently before release. The legacy monitor is untouched. The link to ../dashboard is intended for an integrated deployment, not the standalone static server.
 
-Run `node --test tests/tacitus-observatory.test.mjs tests/tacitus-interchange.test.mjs`. The five views share a case editable via forms or JSON. Import a case file or manually paste serialized upstream NewsItem records; adapter fields are based on src/types/index.ts and src/services/rss.ts. Missing/synthesized publication dates and unsafe URLs are rejected, tracking parameters removed for deduplication, and imported headlines marked unverified with a shared unknown origin. No direct live bridge has been wired yet. Load the fictional example to explore. No API credentials, backend, AI, persistent storage, or live feeds are used. Inputs remain in page memory unless explicitly downloaded. Do not enter confidential data on an untrusted hosted origin.
+Run `node --test tests/tacitus-observatory.test.mjs tests/tacitus-interchange.test.mjs tests/tacitus-views.test.mjs`. The five views share a case editable via forms or JSON. Import a case file or manually paste serialized upstream NewsItem records; adapter fields are based on src/types/index.ts and src/services/rss.ts. Missing/synthesized publication dates and unsafe URLs are rejected, tracking parameters removed for deduplication, and imported headlines marked unverified with a shared unknown origin. An optional native news-panel download bridge is available in a web build with VITE_ENABLE_TACITUS_HANDOFF=true; export a headline or cluster to JSON, then use the preview's headline file import. Desktop and default builds do not show the action. This is a user-mediated local file handoff, not live ingestion. Timeline search and shared-evidence actor links are derived from the case; links do not assert political relationships. Native integration requires build and browser verification. Load the fictional example to explore. No API credentials, backend, AI, persistent storage, or live feeds are used. Inputs remain in page memory unless explicitly downloaded. Do not enter confidential data on an untrusted hosted origin.
 
 ## Engineering board / release gates
 
