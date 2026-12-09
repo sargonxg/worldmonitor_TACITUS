@@ -2,6 +2,8 @@
 
 **Independent strategic intelligence research workspace, built upon World Monitor.**
 
+Proposed deployment: `observatory.tacitus.me` (not yet live). [Brand and route contract](docs/tacitus/BRAND.md) · [100-point engineering board](docs/tacitus/REBRAND_100.md) · [Local MCP source](server/tacitus/stdio.mjs). The standalone product landing page is at `public/tacitus/home.html`.
+
 [Research preview and local setup](docs/tacitus/RELEASE_PLAN.md) · [Upstream and licensing](UPSTREAM.md) · [TACITUS changes](TACITUS_CHANGES.md) · [TACITUS](https://tacitus.me)
 
 The Observatory research preview provides five manual-input tools: DIALECTICA (actor positions), DOXA (claims and frames), WINDTUNNEL (conditional exposure), ATLAS (dependency concentration), and PRAXIS (evidence-linked briefs). They are not yet connected to live monitoring or AI. The inherited dashboard and all original code remain in place. No independent production service has been verified.
