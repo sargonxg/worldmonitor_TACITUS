@@ -8,3 +8,9 @@
 - No original monitor files, APIs, desktop/CLI/SDKs, workflows, or licenses changed. No live deployment authorized by this change.
 
 See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
+
+## 2026-12-09 — Structured workspace and headline interchange
+
+- Add form-based evidence, actor, claim, dependency and scenario entry; editable case titles, file import and record counts.
+- Add a bounded manual serialized NewsItem interchange adapter, duplicate URL detection, synthesized-date rejection and headline-only labels.
+- Keep live monitor integration and deployment disabled pending regression and infrastructure audit. Preserve all inherited code.

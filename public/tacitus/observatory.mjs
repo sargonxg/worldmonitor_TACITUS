@@ -1,11 +1,70 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { analyze, SAMPLE } from './core.mjs';
+import { emptyCase, nextId, importNews } from './interchange.mjs';
 const $=id=>document.getElementById(id);
 const editor=$('case'),status=$('status'),result=$('result'),evidence=$('evidence');
 let current=null,report=null,active='actors';
 const el=(tag,text,parent)=>{const node=document.createElement(tag);node.textContent=text;parent.append(node);return node;};
 const titles={actors:['DIALECTICA / Actor positions','Declared and inferred interests are analyst-entered, not automatically discovered.'],frames:['DOXA / Competing frames','Distinct origin labels are not independently verified corroboration.'],scenarios:['WINDTUNNEL / Conditional exposure','Residual exposure = disruption × (1 − adaptation/100). Duration is context, not a forecast input.'],dependencies:['ATLAS / Dependency concentration','HHI is the sum of squared percentage shares (0–10,000), not a political risk score.'],brief:['PRAXIS / Evidence-linked brief','A deterministic draft for editorial review; not an intelligence judgment.']};
-function render(){result.replaceChildren();evidence.replaceChildren();el('h2',titles[active][0],result);el('p',titles[active][1],result);if(!report){el('p','Analyze a valid case to begin.',result);return;}if(active==='brief'){el('pre',report.brief,result);const b=el('button','Download Markdown',result);b.addEventListener('click',()=>download('tacitus-brief.md',report.brief,'text/markdown'));}else{const data=report[active];if(!data.length)el('p','No records supplied for this tool.',result);for(const item of data){const a=el('article','',result);el('h3',item.name||item.frame||item.consumer+' / '+item.resource,a);if(active==='actors'){el('p',item.status+' · Interest: '+item.interest,a);el('p','Constraint: '+item.constraint+' | origins: '+item.distinctOrigins,a);}if(active==='frames'){el('p','Distinct origin labels: '+item.distinctOrigins,a);for(const c of item.claims)el('p',c.kind+' / '+c.actor+': '+c.text+' ['+c.evidence.join(', ')+']',a);}if(active==='dependencies')el('p','HHI '+item.hhi+' / 10000 · largest: '+item.largest.name+' ('+item.largest.share+'%)',a);if(active==='scenarios'){el('p',item.residualExposurePct+'% residual exposure · '+item.durationMonths+' months',a);el('p','Assumption: '+item.assumption+' | watch: '+item.indicator,a);}if(item.evidence)el('p','Evidence: '+item.evidence.join(', '),a);}}for(const e of current.evidence){const a=el('article','',evidence);el('h3',e.id+' · '+e.source,a);el('p',e.publisher+' · '+e.date+' · origin: '+e.origin,a);el('p',e.excerpt,a);if(e.url){const link=el('a','Open source',a);link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';}}}
-function run(){try{if(editor.value.length>1000000)throw Error('Case exceeds 1 MB');const next=JSON.parse(editor.value);const computed=analyze(next);current=next;report=computed;status.textContent='Validated: '+report.evidenceCount+' evidence records.';}catch(e){current=null;report=null;status.textContent='Case rejected: '+e.message;}render();}
+function render(){result.replaceChildren();evidence.replaceChildren();$('case-counts').replaceChildren();if(current){for(const k of ['evidence','actors','claims','dependencies','scenarios'])el('span',current[k].length+' '+k,$('case-counts'));}el('h2',titles[active][0],result);el('p',titles[active][1],result);if(!report){el('p','Analyze a valid case to begin.',result);return;}if(active==='brief'){el('pre',report.brief,result);const b=el('button','Download Markdown',result);b.addEventListener('click',()=>download('tacitus-brief.md',report.brief,'text/markdown'));}else{const data=report[active];if(!data.length)el('p','No records supplied for this tool.',result);for(const item of data){const a=el('article','',result);el('h3',item.name||item.frame||item.consumer+' / '+item.resource,a);if(active==='actors'){el('p',item.status+' · Interest: '+item.interest,a);el('p','Constraint: '+item.constraint+' | origins: '+item.distinctOrigins,a);}if(active==='frames'){el('p','Distinct origin labels: '+item.distinctOrigins,a);for(const c of item.claims)el('p',c.kind+' / '+c.actor+': '+c.text+' ['+c.evidence.join(', ')+']',a);}if(active==='dependencies')el('p','HHI '+item.hhi+' / 10000 · largest: '+item.largest.name+' ('+item.largest.share+'%)',a);if(active==='scenarios'){el('p',item.residualExposurePct+'% residual exposure · '+item.durationMonths+' months',a);el('p','Assumption: '+item.assumption+' | watch: '+item.indicator,a);}if(item.evidence)el('p','Evidence: '+item.evidence.join(', '),a);}}for(const e of current.evidence){const a=el('article','',evidence);el('h3',e.id+' · '+e.source,a);el('p',e.publisher+' · '+e.date+' · origin: '+e.origin,a);el('p',e.excerpt,a);if(e.url){const link=el('a','Open source',a);link.href=e.url;link.target='_blank';link.rel='noopener noreferrer';}}}
+function run(){try{if(editor.value.length>1000000)throw Error('Case exceeds 1 MB');const next=JSON.parse(editor.value);const computed=analyze(next);current=next;report=computed;$('case-title').value=next.title;status.textContent='Validated: '+report.evidenceCount+' evidence records.';}catch(e){current=null;report=null;status.textContent='Case rejected: '+e.message;}render();}
 function download(name,content,type){const url=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('sample').addEventListener('click',()=>{editor.value=JSON.stringify(SAMPLE,null,2);run();});$('blank').addEventListener('click',()=>{editor.value=JSON.stringify({version:1,title:'New case',evidence:[],actors:[],claims:[],dependencies:[],scenarios:[]},null,2);run();});$('run').addEventListener('click',run);editor.addEventListener('input',()=>{current=null;report=null;status.textContent='Edited; analyze again.';render();});$('export').addEventListener('click',()=>{run();if(current)download('tacitus-case.json',JSON.stringify(current,null,2),'application/json');});for(const b of $('tabs').querySelectorAll('button'))b.addEventListener('click',()=>{active=b.dataset.tool;for(const x of $('tabs').querySelectorAll('button'))x.setAttribute('aria-pressed',String(x===b));render();});render();
+
+const schema={
+ evidence:[['source','Document / headline'],['publisher','Publisher'],['origin','Original source / syndication group'],['date','Publication date (ISO 8601)'],['excerpt','Quotation or analyst-supplied excerpt','area'],['url','Source URL (optional)','optional']],
+ actors:[['name','Actor'],['interest','Interest','area'],['constraint','Constraint','area'],['status','Basis',['declared','inferred']],['evidence','Evidence IDs (comma separated)']],
+ claims:[['actor','Actor ID'],['text','Claim','area'],['frame','Narrative frame'],['kind','Classification',['observation','allegation','assessment']],['evidence','Evidence IDs (comma separated)']],
+ dependencies:[['consumer','Consumer'],['resource','Resource'],['suppliers','Suppliers, one per line: name | share percent','area'],['evidence','Evidence IDs (comma separated)']],
+ scenarios:[['name','Scenario name'],['assumption','Assumption','area'],['indicator','Indicator to watch'],['disruption','Disruption (%)','number'],['adaptation','Offset / adaptation (%)','number'],['months','Duration (months)','number'],['evidence','Evidence IDs (comma separated)']]
+};
+const prefixes={evidence:'E',actors:'A',claims:'C',dependencies:'D',scenarios:'S'};
+function fields(){
+ const parent=$('record-fields');parent.replaceChildren();
+ const kind=$('record-kind').value;
+ for(const [key,label,type] of schema[kind]){
+  const l=el('label',label,parent);l.htmlFor='field-'+key;
+  const input=document.createElement(Array.isArray(type)?'select':type==='area'?'textarea':'input');
+  input.id='field-'+key;input.name=key;input.required=type!=='optional';
+  if(Array.isArray(type))for(const choice of type){const option=el('option',choice,input);option.value=choice;}
+  else if(type==='area')input.rows=3;
+  else if(type==='number'){input.type='number';input.step='any';input.min='0';}
+  else input.type=type==='optional'?'url':'text';
+  parent.append(input);
+  if(key==='origin')el('small','Use the same origin for syndicated copies; use unknown when unsure.',parent);
+  if(key==='evidence')el('small','Use IDs shown in the evidence register.',parent);
+ }
+}
+function parsedCase(){
+ if(editor.value.length>1000000)throw Error('Case exceeds 1 MB');
+ const c=JSON.parse(editor.value);analyze(c);return c;
+}
+function setCase(c){
+ const raw=JSON.stringify(c,null,2);if(raw.length>1000000)throw Error('Case exceeds 1 MB');
+ analyze(c);editor.value=raw;run();
+}
+function fail(e){status.textContent='Change rejected: '+e.message;}
+$('record-kind').addEventListener('change',fields);
+$('rename').addEventListener('click',()=>{try{const c=parsedCase();c.title=$('case-title').value.trim();setCase(c);}catch(e){fail(e);}});
+$('record-form').addEventListener('submit',event=>{
+ event.preventDefault();
+ try{
+  const c=parsedCase(),kind=$('record-kind').value,record={id:nextId(c[kind],prefixes[kind])};
+  for(const [key,,type] of schema[kind]){
+   const value=$('field-'+key).value.trim();
+   if(key==='evidence')record[key]=[...new Set(value.split(',').map(s=>s.trim()).filter(Boolean))];
+   else if(key==='suppliers')record[key]=value.split(/\r?\n/).filter(s=>s.trim()).map(line=>{const parts=line.split('|');if(parts.length!==2||!parts[1].trim())throw Error('Use supplier | percentage per line');return {name:parts[0].trim(),share:Number(parts[1])};});
+   else if(type==='number')record[key]=Number(value);
+   else if(value||type!=='optional')record[key]=value;
+  }
+  c[kind].push(record);setCase(c);fields();status.textContent='Added '+kind+' record '+record.id+'.';
+ }catch(e){fail(e);}
+});
+$('case-file').addEventListener('change',async event=>{
+ const file=event.target.files?.[0];if(!file)return;
+ try{if(file.size>1000000)throw Error('Case exceeds 1 MB');const raw=await file.text();setCase(JSON.parse(raw));status.textContent='Case imported and validated.';}catch(e){fail(e);}finally{event.target.value='';}
+});
+$('import-news').addEventListener('click',()=>{
+ try{const raw=$('news-json').value;if(raw.length>1000000)throw Error('Import exceeds 1 MB');const r=importNews(parsedCase(),JSON.parse(raw));setCase(r.case);status.textContent='Imported '+r.added+' headlines; '+r.duplicates+' duplicates; '+r.rejected.length+' rejected.'+(r.rejected.length?' First rejection: record '+(r.rejected[0].index+1)+' — '+r.rejected[0].reason:'');}catch(e){fail(e);}
+});
+fields();setCase(emptyCase());
