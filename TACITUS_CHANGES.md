@@ -49,3 +49,9 @@ See docs/tacitus/RELEASE_PLAN.md for limitations and next gates.
 - Add explicit actor-network view with focus selector, evidence-linked graph export, versioned context capsules and locally editable PRAXIS drafts.
 - Refine responsive workspace and add support/data-use release guidance.
 - Preserve inherited platform and license; browser and deployment gates remain open.
+
+## 2026-12-09 — Conflict grammar and release controls (0.7)
+
+- Add versioned grounding/context/reasoning grammar export with actor interests, constraints and coded narrative frames; keep missing primitives explicit.
+- Document actor identity and evidence provenance contracts; no automatic identity merge or external corpus compatibility asserted.
+- Add data-use disclosure and release/rollback runbook; production legal and infrastructure approvals remain pending.
